@@ -1,0 +1,1012 @@
+
+/* =====================================
+   PROJECT: HAPPY BIRTHDAY
+   ESTILOS GENERALES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #070b16;
+    --blue: #8ebcff;
+    --green: #72dfb9;
+    --text: #e7efff;
+    --muted: #8290a8;
+    --panel: rgba(12, 21, 39, 0.96);
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   FONDO ESPACIAL
+===================================== */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1px 1px at 90px 80px, #ffffff, transparent),
+        radial-gradient(2px 2px at 160px 150px, #b5d5ff, transparent),
+        radial-gradient(1px 1px at 230px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 300px 200px, #ffffff, transparent);
+
+    background-size: 350px 250px;
+    animation: starsMove 100s linear infinite;
+}
+
+.nebula {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            rgba(35, 75, 140, 0.20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 70%,
+            rgba(100, 40, 120, 0.14),
+            transparent 45%
+        );
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+
+/* =====================================
+   PANTALLA DE BIENVENIDA
+===================================== */
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.transmission {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.signal {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+    animation: signalPulse 1.5s infinite;
+}
+
+@keyframes signalPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.project-number {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.welcome-screen h1 {
+    font-size: clamp(32px, 6vw, 65px);
+    letter-spacing: 5px;
+    line-height: 1.3;
+    font-weight: 300;
+}
+
+.welcome-screen h1 span {
+    display: block;
+    color: var(--blue);
+    text-shadow: 0 0 25px rgba(100, 160, 255, 0.35);
+}
+
+.subtitle {
+    margin-top: 20px;
+    color: #a7b5ca;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.mission-info {
+    margin-top: 40px;
+    padding: 20px 35px;
+    border: 1px solid rgba(142, 188, 255, 0.2);
+    background: rgba(12, 21, 39, 0.65);
+    text-align: left;
+}
+
+.mission-info p {
+    margin: 10px 0;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.mission-info span {
+    color: var(--green);
+}
+
+#welcomeScreen > button {
+    margin-top: 35px;
+    padding: 16px 35px;
+    color: #07101a;
+    background: var(--green);
+    border: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+#welcomeScreen > button:hover {
+    background: #b0ffe1;
+    box-shadow: 0 0 25px rgba(114, 223, 185, 0.35);
+    transform: translateY(-3px);
+}
+
+.bottom-text {
+    margin-top: 45px;
+    color: #59677f;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   SISTEMA SOLAR
+===================================== */
+
+.solar-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.top-bar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(142, 188, 255, 0.15);
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.mission-status {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.solar-heading {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.solar-heading > p:first-child {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.solar-heading h2 {
+    margin: 12px 0;
+    font-size: 27px;
+    letter-spacing: 5px;
+    font-weight: 400;
+}
+
+.solar-heading > p:last-child {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   MAPA Y ÓRBITAS
+===================================== */
+
+.solar-map {
+    position: relative;
+    width: min(92vw, 780px);
+    height: min(92vw, 780px);
+    min-height: 350px;
+    max-height: 780px;
+    margin: 30px auto 45px;
+    flex-shrink: 0;
+    overflow: visible;
+    isolation: isolate;
+}
+
+/* Órbitas con mayor separación */
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(142, 188, 255, 0.19);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: orbitRotation linear infinite;
+    z-index: 1;
+}
+
+.orbit-1 {
+    width: 34%;
+    height: 34%;
+    animation-duration: 35s;
+}
+
+.orbit-2 {
+    width: 48%;
+    height: 48%;
+    animation-duration: 50s;
+}
+
+.orbit-3 {
+    width: 68%;
+    height: 68%;
+    animation-duration: 65s;
+}
+
+/* La pareja completa orbita alrededor del sol */
+
+.twin-orbit {
+    width: 94%;
+    height: 94%;
+    animation-duration: 85s;
+}
+
+/*
+   Gemelo Brasas es el centro del pequeño sistema.
+   Este conjunto viaja por la órbita exterior alrededor del sol.
+*/
+.twin-system {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+@keyframes orbitRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+/* =====================================
+   PLANETAS - ESTÉTICA DE EXPLORACIÓN
+===================================== */
+
+.planet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    transform: translate(-50%, -50%);
+
+    animation: planetCounterRotation linear infinite;
+
+    transition: filter 0.3s, scale 0.3s;
+    z-index: 3;
+}
+
+/* Contrarrotación sincronizada con cada órbita */
+
+.orbit-1 .planet {
+    animation-duration: 35s;
+}
+
+.orbit-2 .planet {
+    animation-duration: 50s;
+}
+
+.orbit-3 .planet {
+    animation-duration: 65s;
+}
+
+.twin-orbit .planet {
+    animation-duration: 85s;
+}
+
+/*
+   Gemelo Brasas permanece en el centro del sistema doble.
+   Gemelo Ceniza gira alrededor de él en una órbita pequeña.
+*/
+
+.twin-system .twin-planet-ember {
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    animation-duration: 85s;
+    z-index: 4;
+}
+
+/* Órbita local de Gemelo Ceniza alrededor de Gemelo Brasas */
+
+.twin-moon-orbit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 116px;
+    height: 116px;
+    border: 1px solid rgba(245, 196, 107, 0.28);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: center;
+    animation: twinMoonRotation 12s linear infinite;
+    z-index: 3;
+}
+
+/* Ceniza ocupa la parte superior de su pequeña órbita */
+
+.twin-moon-orbit .twin-planet-ash {
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 85s;
+    z-index: 4;
+}
+
+/* La corriente está dentro de la órbita local: gira con Ceniza y no se retrasa */
+
+.twin-moon-orbit .sand-stream {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 9px;
+    height: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    background: repeating-linear-gradient(
+        180deg,
+        #f5c46b 0 5px,
+        #d99a43 5px 10px,
+        #a96629 10px 15px,
+        #f2c16b 15px 20px
+    );
+    background-size: 100% 35px;
+    opacity: 0.95;
+    filter: drop-shadow(0 0 7px rgba(238, 174, 83, 0.8));
+    animation: sandFlow 1.2s linear infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes twinMoonRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes sandFlow {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 35px;
+    }
+}
+
+/* Sol central */
+
+.sun {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 76px;
+    height: 76px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 190, 75, 0.35),
+        rgba(255, 130, 35, 0.12) 55%,
+        transparent 75%
+    );
+    box-shadow:
+        0 0 25px rgba(255, 166, 55, 0.7),
+        0 0 65px rgba(255, 130, 35, 0.35);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.sun-core {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 35% 35%,
+        #fff4bd,
+        #ffc04d 45%,
+        #f07822 100%
+    );
+    box-shadow:
+        0 0 20px #ffbd52,
+        0 0 45px rgba(255, 140, 35, 0.8);
+    animation: sunPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+    from {
+        transform: scale(0.96);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+}
+
+.planet:hover {
+    scale: 1.18;
+    filter: brightness(1.2);
+    z-index: 10;
+}
+
+/* SUPERFICIE GENERAL */
+
+.planet-surface {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    overflow: hidden;
+
+    border-radius: 50%;
+    box-shadow:
+        inset -10px -5px 15px rgba(0, 0, 0, 0.7),
+        inset 4px 3px 8px rgba(255, 255, 255, 0.25),
+        0 0 18px rgba(150, 180, 220, 0.12);
+}
+
+/* RELIEVE Y TEXTURA */
+
+.planet-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+.planet-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(255,255,255,0.22),
+            transparent 35%,
+            transparent 60%,
+            rgba(0,0,0,0.35)
+        );
+}
+
+/* TIMBER HEARTH - BOSQUES Y OCÉANOS */
+
+.planet-1 .planet-surface {
+    background:
+        radial-gradient(ellipse at 30% 25%, #7cbfba 0 10%, transparent 11%),
+        radial-gradient(ellipse at 65% 60%, #427d48 0 19%, transparent 20%),
+        radial-gradient(ellipse at 25% 75%, #a5a75d 0 15%, transparent 16%),
+        radial-gradient(circle at 40% 40%, #5797b2, #285b78 75%);
+}
+
+.planet-1 .planet-surface::before {
+    background:
+        radial-gradient(ellipse at 70% 25%, #759b49 0 15%, transparent 16%),
+        radial-gradient(ellipse at 30% 50%, #9aab63 0 12%, transparent 13%),
+        radial-gradient(ellipse at 75% 75%, #4e803c 0 13%, transparent 14%);
+    filter: blur(1px);
+}
+
+/* BRITTLE HOLLOW - ROCA Y CRÁTERES */
+
+.planet-2 .planet-surface {
+    background:
+        radial-gradient(circle at 30% 30%, #9c8b7b 0 7%, transparent 8%),
+        radial-gradient(circle at 70% 60%, #b39a81 0 12%, transparent 13%),
+        radial-gradient(circle at 40% 75%, #75685d 0 9%, transparent 10%),
+        radial-gradient(circle at 40% 35%, #9b806b, #453b3b 75%);
+}
+
+.planet-2 .planet-surface::before {
+    background:
+        radial-gradient(circle at 70% 25%, #493e3b 0 12%, transparent 13%),
+        radial-gradient(circle at 25% 70%, #51443c 0 15%, transparent 16%),
+        radial-gradient(circle at 45% 45%, transparent 0 20%, rgba(35, 29, 30, 0.3) 21%);
+}
+
+/* GIANT'S DEEP - OCÉANO Y TORMENTAS */
+
+.planet-3 .planet-surface {
+    background:
+        radial-gradient(ellipse at 35% 35%, #a4c76d 0 10%, transparent 11%),
+        radial-gradient(ellipse at 65% 65%, #4d9d80 0 18%, transparent 19%),
+        linear-gradient(135deg, #5cb1a0, #246e83 55%, #17445f);
+}
+
+.planet-3 .planet-surface::before {
+    background:
+        repeating-linear-gradient(
+            155deg,
+            transparent 0 7px,
+            rgba(184, 218, 125, 0.35) 8px 11px,
+            transparent 13px 17px
+        );
+    filter: blur(2px);
+    transform: rotate(-15deg) scale(1.3);
+}
+
+/* ASH TWIN - ARENA Y DESIERTO */
+
+.planet-4 .planet-surface {
+    background:
+        radial-gradient(ellipse at 30% 35%, #d9b477 0 12%, transparent 13%),
+        radial-gradient(ellipse at 70% 65%, #a96a3d 0 18%, transparent 19%),
+        linear-gradient(140deg, #e0b56d, #a9673c 65%, #693b2c);
+}
+
+.planet-4 .planet-surface::before {
+    background:
+        repeating-linear-gradient(
+            25deg,
+            transparent 0 8px,
+            rgba(105, 54, 35, 0.25) 9px 11px,
+            transparent 12px 18px
+        );
+    transform: rotate(20deg) scale(1.3);
+}
+
+/* EMBER TWIN - ARENA ROJIZA */
+
+.planet-5 .planet-surface {
+    background:
+        radial-gradient(circle at 25% 30%, #e8a56c 0 10%, transparent 11%),
+        radial-gradient(ellipse at 70% 70%, #8f4937 0 18%, transparent 19%),
+        linear-gradient(145deg, #c47b50, #8b4937 65%, #542d2a);
+}
+
+.planet-5 .planet-surface::before {
+    background:
+        radial-gradient(ellipse at 65% 25%, #e0a16c 0 14%, transparent 15%),
+        radial-gradient(ellipse at 30% 70%, #6f3a32 0 17%, transparent 18%),
+        repeating-linear-gradient(
+            120deg,
+            transparent 0 12px,
+            rgba(65, 34, 30, 0.18) 13px 15px
+        );
+}
+
+/* NOMBRES DE LOS PLANETAS */
+
+.planet-name {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: #d7e3ef;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+    text-shadow: 0 2px 5px #000;
+    z-index: 3;
+}
+
+/* PLANETA DESCUBIERTO */
+
+.planet.discovered .planet-surface {
+    outline: 2px solid #72dfb9;
+    outline-offset: 4px;
+    box-shadow: 0 0 20px rgba(114, 223, 185, 0.55);
+}
+
+/* Contrarrotación para mantener los planetas orientados */
+
+@keyframes planetCounterRotation {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: -360deg;
+    }
+}
+
+
+/* =====================================
+   PROGRESO DE EXPLORACIÓN
+===================================== */
+
+.exploration-panel {
+    width: min(90%, 500px);
+    margin: 10px auto 20px;
+    padding: 20px;
+    border: 1px solid rgba(142, 188, 255, 0.2);
+    background: rgba(12, 21, 39, 0.75);
+}
+
+.panel-label {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.exploration-panel h3 {
+    margin-top: 10px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 5px;
+    margin-top: 15px;
+    overflow: hidden;
+    background: #202b40;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    transition: width 0.4s;
+}
+
+.solar-footer {
+    margin: 15px 0 25px;
+    color: #59677f;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* =====================================
+   VENTANAS MODALES
+===================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 5, 12, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    border: 1px solid rgba(142, 188, 255, 0.35);
+    background: var(--panel);
+    box-shadow: 0 0 45px rgba(50, 100, 180, 0.12);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    font-size: 20px;
+}
+
+.close-modal:hover {
+    color: white;
+}
+
+.modal-label {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.modal-number {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.modal-content h2 {
+    margin-top: 12px;
+    color: var(--blue);
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+.modal-divider {
+    width: 100%;
+    height: 1px;
+    margin: 25px 0;
+    background: rgba(142, 188, 255, 0.25);
+}
+
+.modal-description {
+    color: #c1ccdf;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.modal-observation {
+    margin-top: 25px;
+    padding: 18px;
+    border-left: 2px solid var(--green);
+    background: rgba(114, 223, 185, 0.05);
+}
+
+.modal-observation span {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.modal-observation p {
+    margin-top: 12px;
+    color: #c1ccdf;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.modal-button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    color: #07101a;
+    background: var(--green);
+    border: none;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.modal-button:hover {
+    background: #b0ffe1;
+    box-shadow: 0 0 20px rgba(114, 223, 185, 0.3);
+}
+
+
+/* =====================================
+   MODAL DE BIENVENIDA
+===================================== */
+
+.welcome-message {
+    text-align: center;
+    border-color: #72dfb9;
+    box-shadow:
+        0 0 35px rgba(80, 190, 160, 0.12),
+        inset 0 0 25px rgba(80, 190, 160, 0.04);
+}
+
+.welcome-message h2 {
+    margin-top: 25px;
+    font-size: 23px;
+    line-height: 1.5;
+    color: #b7d9ff;
+    letter-spacing: 2px;
+}
+
+.welcome-signal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.welcome-message .modal-description {
+    line-height: 1.9;
+    text-align: center;
+}
+
+.welcome-message .modal-observation {
+    text-align: left;
+}
+
+.welcome-footer {
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+
+/* =====================================
+   ADAPTACIÓN A MÓVILES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .welcome-screen h1 {
+        font-size: 32px;
+    }
+
+    .project-number {
+        font-size: 8px;
+    }
+
+    .subtitle {
+        font-size: 9px;
+    }
+
+    .mission-info {
+        padding: 15px 20px;
+    }
+
+    .top-bar {
+        padding: 12px 5px;
+    }
+
+    .header-title {
+        font-size: 9px;
+    }
+
+    .mission-status {
+        font-size: 8px;
+    }
+
+    .solar-heading h2 {
+        font-size: 22px;
+    }
+
+    .solar-map {
+        width: 96vw;
+        height: 96vw;
+        min-height: 300px;
+        max-height: 500px;
+        margin-top: 30px;
+        margin-bottom: 40px;
+    }
+
+    .planet {
+        width: 40px;
+        height: 40px;
+    }
+
+    .planet-name {
+        top: 47px;
+        font-size: 6px;
+        letter-spacing: 0.5px;
+    }
+
+    .sun {
+        width: 54px;
+        height: 54px;
+    }
+
+    .sun-core {
+        width: 34px;
+        height: 34px;
+    }
+
+    .twin-moon-orbit {
+        width: 94px;
+        height: 94px;
+    }
+
+    .twin-moon-orbit .sand-stream {
+        width: 7px;
+    }
+
+    .modal-content {
+        padding: 30px 22px;
+    }
+
+    .welcome-message h2 {
+        font-size: 19px;
+    }
+
+    .welcome-signal {
+        font-size: 8px;
+    }
+}
