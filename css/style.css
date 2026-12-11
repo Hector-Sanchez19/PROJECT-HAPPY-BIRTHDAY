@@ -46,14 +46,12 @@ button {
     inset: 0;
     z-index: -2;
     pointer-events: none;
-
     background-image:
         radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
         radial-gradient(1px 1px at 90px 80px, #ffffff, transparent),
         radial-gradient(2px 2px at 160px 150px, #b5d5ff, transparent),
         radial-gradient(1px 1px at 230px 40px, #ffffff, transparent),
         radial-gradient(2px 2px at 300px 200px, #ffffff, transparent);
-
     background-size: 350px 250px;
     animation: starsMove 100s linear infinite;
 }
@@ -63,28 +61,14 @@ button {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-
     background:
-        radial-gradient(
-            ellipse at 20% 30%,
-            rgba(35, 75, 140, 0.20),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 80% 70%,
-            rgba(100, 40, 120, 0.14),
-            transparent 45%
-        );
+        radial-gradient(ellipse at 20% 30%, rgba(35, 75, 140, 0.20), transparent 45%),
+        radial-gradient(ellipse at 80% 70%, rgba(100, 40, 120, 0.14), transparent 45%);
 }
 
 @keyframes starsMove {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-250px);
-    }
+    from { transform: translateY(0); }
+    to { transform: translateY(-250px); }
 }
 
 
@@ -123,13 +107,8 @@ button {
 }
 
 @keyframes signalPulse {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.3;
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }
 
 .project-number {
@@ -214,6 +193,7 @@ button {
     flex-direction: column;
     align-items: center;
     padding: 20px;
+    transition: opacity 2s ease, transform 2.5s ease, filter 2s ease;
 }
 
 .top-bar {
@@ -278,9 +258,8 @@ button {
     flex-shrink: 0;
     overflow: visible;
     isolation: isolate;
+    pointer-events: auto;
 }
-
-/* Órbitas con mayor separación */
 
 .orbit {
     position: absolute;
@@ -291,6 +270,7 @@ button {
     transform: translate(-50%, -50%);
     animation: orbitRotation linear infinite;
     z-index: 1;
+    pointer-events: none;
 }
 
 .orbit-1 {
@@ -311,167 +291,134 @@ button {
     animation-duration: 65s;
 }
 
-/* La pareja completa orbita alrededor del sol */
-
 .twin-orbit {
     width: 94%;
     height: 94%;
     animation-duration: 85s;
 }
 
-/*
-   Gemelo Brasas es el centro del pequeño sistema.
-   Este conjunto viaja por la órbita exterior alrededor del sol.
-*/
-.twin-system {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 0;
-    height: 0;
-    transform: translate(-50%, -50%);
-    z-index: 3;
-}
-
 @keyframes orbitRotation {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
 
 /* =====================================
-   PLANETAS - ESTÉTICA DE EXPLORACIÓN
+   PLANETAS
 ===================================== */
 
 .planet {
     position: absolute;
     top: 0;
     left: 50%;
-
     width: 52px;
     height: 52px;
-
     padding: 0;
     border: none;
     border-radius: 50%;
-
     background: transparent;
     transform: translate(-50%, -50%);
-
     animation: planetCounterRotation linear infinite;
-
     transition: filter 0.3s, scale 0.3s;
-    z-index: 3;
+    z-index: 20;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
-/* Contrarrotación sincronizada con cada órbita */
+.orbit-1 .planet { animation-duration: 35s; }
+.orbit-2 .planet { animation-duration: 50s; }
+.orbit-3 .planet { animation-duration: 65s; }
+.twin-orbit .planet { animation-duration: 85s; }
 
-.orbit-1 .planet {
-    animation-duration: 35s;
+.planet:hover {
+    scale: 1.18;
+    filter: brightness(1.2);
 }
 
-.orbit-2 .planet {
-    animation-duration: 50s;
+.planet:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 6px;
 }
 
-.orbit-3 .planet {
-    animation-duration: 65s;
+.planet-surface,
+.planet-name,
+.brittle-moon-orbit,
+.brittle-moon {
+    pointer-events: none;
 }
 
-.twin-orbit .planet {
-    animation-duration: 85s;
-}
 
-/*
-   Gemelo Brasas permanece en el centro del sistema doble.
-   Gemelo Ceniza gira alrededor de él en una órbita pequeña.
-*/
+/* =====================================
+   GEMELO BRASA Y GEMELO CENIZA
+===================================== */
 
-.twin-system .twin-planet-ember {
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%);
-    animation-duration: 85s;
-    z-index: 4;
-}
-
-/* Órbita local de Gemelo Ceniza alrededor de Gemelo Brasas */
-
-.twin-moon-orbit {
+.twin-system {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 116px;
-    height: 116px;
-    border: 1px solid rgba(245, 196, 107, 0.28);
+    left: 50%;
+    width: 0;
+    height: 0;
+    z-index: 3;
+    animation: planetCounterRotation 85s linear infinite;
+    pointer-events: none;
+}
+
+.twin-planet {
+    position: absolute;
+    top: 0;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: none;
     border-radius: 50%;
-    transform: translate(-50%, -50%);
-    transform-origin: center;
-    animation: twinMoonRotation 12s linear infinite;
-    z-index: 3;
+    background: transparent;
+    animation: twinPlanetSpin 30s linear infinite;
+    pointer-events: auto !important;
+    z-index: 20;
 }
 
-/* Ceniza ocupa la parte superior de su pequeña órbita */
+.twin-system .twin-planet-ember { left: -34px; }
+.twin-system .twin-planet-ash { left: 34px; }
 
-.twin-moon-orbit .twin-planet-ash {
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    animation-duration: 85s;
-    z-index: 4;
-}
-
-/* La corriente está dentro de la órbita local: gira con Ceniza y no se retrasa */
-
-.twin-moon-orbit .sand-stream {
+.twin-system .sand-stream {
     position: absolute;
     top: 0;
-    left: 50%;
-    width: 9px;
-    height: 50%;
-    transform: translateX(-50%);
-    border-radius: 10px;
+    left: 0;
+    width: 130px;
+    height: 6px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
     background: repeating-linear-gradient(
-        180deg,
+        90deg,
         #f5c46b 0 5px,
-        #d99a43 5px 10px,
-        #a96629 10px 15px,
-        #f2c16b 15px 20px
+        #c98a3b 5px 10px,
+        #ffe4a0 10px 14px
     );
-    background-size: 100% 35px;
-    opacity: 0.95;
-    filter: drop-shadow(0 0 7px rgba(238, 174, 83, 0.8));
-    animation: sandFlow 1.2s linear infinite;
+    background-size: 28px 100%;
+    box-shadow:
+        0 0 6px rgba(245, 196, 107, 0.9),
+        0 0 14px rgba(238, 174, 83, 0.5);
+    animation: sandFlow 0.7s linear infinite;
     z-index: 2;
     pointer-events: none;
 }
 
-@keyframes twinMoonRotation {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-}
-
 @keyframes sandFlow {
-    from {
-        background-position: 0 0;
-    }
-
-    to {
-        background-position: 0 35px;
-    }
+    from { background-position: 0 0; }
+    to { background-position: 28px 0; }
 }
 
-/* Sol central */
+@keyframes twinPlanetSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+/* =====================================
+   SOL CENTRAL
+===================================== */
 
 .sun {
     position: absolute;
@@ -493,7 +440,7 @@ button {
     box-shadow:
         0 0 25px rgba(255, 166, 55, 0.7),
         0 0 65px rgba(255, 130, 35, 0.35);
-    z-index: 5;
+    z-index: 2;
     pointer-events: none;
 }
 
@@ -514,30 +461,20 @@ button {
 }
 
 @keyframes sunPulse {
-    from {
-        transform: scale(0.96);
-    }
-
-    to {
-        transform: scale(1.05);
-    }
+    from { transform: scale(0.96); }
+    to { transform: scale(1.05); }
 }
 
-.planet:hover {
-    scale: 1.18;
-    filter: brightness(1.2);
-    z-index: 10;
-}
 
-/* SUPERFICIE GENERAL */
+/* =====================================
+   SUPERFICIE GENERAL
+===================================== */
 
 .planet-surface {
     position: absolute;
     inset: 0;
-
     display: block;
     overflow: hidden;
-
     border-radius: 50%;
     box-shadow:
         inset -10px -5px 15px rgba(0, 0, 0, 0.7),
@@ -545,13 +482,10 @@ button {
         0 0 18px rgba(150, 180, 220, 0.12);
 }
 
-/* RELIEVE Y TEXTURA */
-
 .planet-surface::before {
     content: "";
     position: absolute;
     inset: 0;
-
     border-radius: 50%;
     opacity: 0.9;
 }
@@ -560,20 +494,20 @@ button {
     content: "";
     position: absolute;
     inset: 0;
-
     border-radius: 50%;
-
-    background:
-        linear-gradient(
-            110deg,
-            rgba(255,255,255,0.22),
-            transparent 35%,
-            transparent 60%,
-            rgba(0,0,0,0.35)
-        );
+    background: linear-gradient(
+        110deg,
+        rgba(255,255,255,0.22),
+        transparent 35%,
+        transparent 60%,
+        rgba(0,0,0,0.35)
+    );
 }
 
-/* TIMBER HEARTH - BOSQUES Y OCÉANOS */
+
+/* =====================================
+   LUMBRE
+===================================== */
 
 .planet-1 .planet-surface {
     background:
@@ -591,24 +525,102 @@ button {
     filter: blur(1px);
 }
 
-/* BRITTLE HOLLOW - ROCA Y CRÁTERES */
+
+/* =====================================
+   HONDONADA FRÁGIL
+===================================== */
 
 .planet-2 .planet-surface {
     background:
-        radial-gradient(circle at 30% 30%, #9c8b7b 0 7%, transparent 8%),
-        radial-gradient(circle at 70% 60%, #b39a81 0 12%, transparent 13%),
-        radial-gradient(circle at 40% 75%, #75685d 0 9%, transparent 10%),
-        radial-gradient(circle at 40% 35%, #9b806b, #453b3b 75%);
+        radial-gradient(circle at 25% 30%, #527f9b 0 8%, transparent 9%),
+        radial-gradient(circle at 70% 65%, #345e79 0 13%, transparent 14%),
+        radial-gradient(circle at 40% 40%, #244d6c, #102b46 75%);
+    box-shadow:
+        inset -10px -5px 15px rgba(0, 0, 0, 0.8),
+        inset 4px 3px 8px rgba(160, 205, 235, 0.2),
+        0 0 18px rgba(65, 125, 175, 0.2);
 }
 
 .planet-2 .planet-surface::before {
     background:
-        radial-gradient(circle at 70% 25%, #493e3b 0 12%, transparent 13%),
-        radial-gradient(circle at 25% 70%, #51443c 0 15%, transparent 16%),
-        radial-gradient(circle at 45% 45%, transparent 0 20%, rgba(35, 29, 30, 0.3) 21%);
+        repeating-linear-gradient(
+            35deg,
+            transparent 0 13px,
+            rgba(8, 20, 35, 0.95) 14px 16px,
+            transparent 17px 26px
+        ),
+        repeating-linear-gradient(
+            125deg,
+            transparent 0 20px,
+            rgba(7, 19, 34, 0.9) 21px 23px,
+            transparent 24px 35px
+        );
+    opacity: 0.9;
 }
 
-/* GIANT'S DEEP - OCÉANO Y TORMENTAS */
+.planet-2 .planet-surface::after {
+    background: linear-gradient(
+        110deg,
+        rgba(180, 220, 255, 0.18),
+        transparent 35%,
+        transparent 60%,
+        rgba(0, 0, 0, 0.5)
+    );
+}
+
+
+/* =====================================
+   SATÉLITE DE HONDONADA FRÁGIL
+===================================== */
+
+.brittle-moon-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 82px;
+    height: 82px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(160, 190, 210, 0.12);
+    border-radius: 50%;
+    animation: brittleMoonOrbit 8s linear infinite;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.brittle-moon {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #d2c7ae, #77766f 55%, #393b3e);
+    box-shadow:
+        0 0 5px rgba(210, 180, 130, 0.5),
+        0 0 10px rgba(230, 120, 55, 0.25);
+}
+
+.brittle-moon::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 7px;
+    width: 12px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(255, 130, 55, 0.8), transparent);
+    filter: blur(2px);
+    transform: rotate(25deg);
+}
+
+@keyframes brittleMoonOrbit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+/* =====================================
+   ABISMO DEL GIGANTE
+===================================== */
 
 .planet-3 .planet-surface {
     background:
@@ -618,18 +630,20 @@ button {
 }
 
 .planet-3 .planet-surface::before {
-    background:
-        repeating-linear-gradient(
-            155deg,
-            transparent 0 7px,
-            rgba(184, 218, 125, 0.35) 8px 11px,
-            transparent 13px 17px
-        );
+    background: repeating-linear-gradient(
+        155deg,
+        transparent 0 7px,
+        rgba(184, 218, 125, 0.35) 8px 11px,
+        transparent 13px 17px
+    );
     filter: blur(2px);
     transform: rotate(-15deg) scale(1.3);
 }
 
-/* ASH TWIN - ARENA Y DESIERTO */
+
+/* =====================================
+   GEMELO CENIZA
+===================================== */
 
 .planet-4 .planet-surface {
     background:
@@ -639,17 +653,19 @@ button {
 }
 
 .planet-4 .planet-surface::before {
-    background:
-        repeating-linear-gradient(
-            25deg,
-            transparent 0 8px,
-            rgba(105, 54, 35, 0.25) 9px 11px,
-            transparent 12px 18px
-        );
+    background: repeating-linear-gradient(
+        25deg,
+        transparent 0 8px,
+        rgba(105, 54, 35, 0.25) 9px 11px,
+        transparent 12px 18px
+    );
     transform: rotate(20deg) scale(1.3);
 }
 
-/* EMBER TWIN - ARENA ROJIZA */
+
+/* =====================================
+   GEMELO BRASA
+===================================== */
 
 .planet-5 .planet-surface {
     background:
@@ -669,26 +685,75 @@ button {
         );
 }
 
-/* NOMBRES DE LOS PLANETAS */
+
+/* =====================================
+   ESPINOSCURO
+===================================== */
+
+.planet-6 .planet-surface {
+    background:
+        radial-gradient(circle at 35% 30%, #71865a 0 7%, transparent 8%),
+        radial-gradient(ellipse at 65% 65%, #344d37 0 20%, transparent 21%),
+        radial-gradient(circle at 40% 40%, #344c35, #17271f 75%);
+    box-shadow:
+        inset -10px -5px 15px rgba(0, 0, 0, 0.9),
+        inset 4px 3px 8px rgba(150, 190, 130, 0.18),
+        0 0 20px rgba(65, 110, 65, 0.3);
+}
+
+.planet-6 .planet-surface::before {
+    background:
+        repeating-conic-gradient(
+            from 10deg,
+            rgba(100, 145, 75, 0.85) 0deg 5deg,
+            transparent 5deg 22deg
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            transparent 0 35%,
+            rgba(9, 20, 15, 0.75) 75%
+        );
+    filter: blur(1px);
+    opacity: 0.8;
+}
+
+.planet-6 .planet-surface::after {
+    background: linear-gradient(
+        110deg,
+        rgba(170, 210, 145, 0.15),
+        transparent 35%,
+        transparent 60%,
+        rgba(0, 0, 0, 0.7)
+    );
+}
+
+.planet-6:hover {
+    filter: brightness(1.3) drop-shadow(0 0 10px rgba(100, 160, 90, 0.7));
+}
+
+
+/* =====================================
+   NOMBRES DE LOS PLANETAS
+===================================== */
 
 .planet-name {
     position: absolute;
     top: 60px;
     left: 50%;
-
     transform: translateX(-50%);
-
     color: #d7e3ef;
     font-size: 8px;
     font-weight: bold;
     letter-spacing: 1px;
-
     white-space: nowrap;
     text-shadow: 0 2px 5px #000;
     z-index: 3;
 }
 
-/* PLANETA DESCUBIERTO */
+
+/* =====================================
+   PLANETA DESCUBIERTO
+===================================== */
 
 .planet.discovered .planet-surface {
     outline: 2px solid #72dfb9;
@@ -696,16 +761,14 @@ button {
     box-shadow: 0 0 20px rgba(114, 223, 185, 0.55);
 }
 
-/* Contrarrotación para mantener los planetas orientados */
+
+/* =====================================
+   CONTRARROTACIÓN
+===================================== */
 
 @keyframes planetCounterRotation {
-    from {
-        rotate: 0deg;
-    }
-
-    to {
-        rotate: -360deg;
-    }
+    from { rotate: 0deg; }
+    to { rotate: -360deg; }
 }
 
 
@@ -761,13 +824,63 @@ button {
 
 
 /* =====================================
+   AVISO DE SEÑAL DESCONOCIDA
+===================================== */
+
+.signal-alert {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+    padding: 15px;
+    border: 1px solid rgba(114, 223, 185, 0.4);
+    background: rgba(30, 90, 85, 0.13);
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.signal-alert-active {
+    animation: signalAlertAppear 1.2s ease forwards;
+}
+
+.signal-alert-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 14px var(--green);
+    animation: signalPulse 1s infinite;
+}
+
+.signal-alert strong {
+    color: var(--green);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.signal-alert p {
+    margin-top: 6px;
+    color: #aab9ce;
+    font-size: 11px;
+}
+
+@keyframes signalAlertAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
    VENTANAS MODALES
 ===================================== */
 
 .modal {
     position: fixed;
     inset: 0;
-    z-index: 20;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -797,9 +910,7 @@ button {
     font-size: 20px;
 }
 
-.close-modal:hover {
-    color: white;
-}
+.close-modal:hover { color: white; }
 
 .modal-label {
     color: var(--green);
@@ -922,22 +1033,728 @@ button {
 
 
 /* =====================================
+   CONTADOR DE LA SUPERNOVA
+===================================== */
+
+.supernova-counter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.counter-label {
+    color: #e6a56c;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.counter-time {
+    color: #ffd18a;
+    font-family: monospace;
+    font-size: 25px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px rgba(255, 140, 50, 0.5);
+    font-variant-numeric: tabular-nums;
+}
+
+.restart-cycle {
+    padding: 6px 10px;
+    color: #ffe3b5;
+    background: rgba(160, 65, 35, 0.3);
+    border: 1px solid rgba(255, 150, 90, 0.5);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.restart-cycle:hover {
+    background: rgba(200, 80, 40, 0.5);
+}
+
+
+/* =====================================
+   EL INTRUSO
+===================================== */
+
+.interloper {
+    position: absolute;
+    top: 15%;
+    left: 8%;
+    width: 110px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 6;
+}
+
+.interloper-active {
+    animation: interloperJourney 1320s linear forwards;
+}
+
+@keyframes interloperJourney {
+    0% { left: 8%; top: 15%; opacity: 1; }
+    50% { left: 50%; top: 48%; opacity: 1; }
+    99% { opacity: 1; }
+    100% { left: 115%; top: 75%; opacity: 0; }
+}
+
+.interloper-core {
+    position: relative;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff, #c5e8ff 35%, #7197ad 75%, #344c65);
+    box-shadow:
+        0 0 10px #c5e8ff,
+        0 0 25px rgba(120, 190, 255, 0.8),
+        0 0 40px rgba(120, 190, 255, 0.4);
+}
+
+.interloper-tail {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 90px;
+    height: 15px;
+    transform: translateY(-50%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(100, 160, 220, 0.08),
+        rgba(160, 215, 255, 0.4),
+        rgba(225, 245, 255, 0.85)
+    );
+    filter: blur(4px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.interloper:hover .interloper-core {
+    box-shadow:
+        0 0 15px #ffffff,
+        0 0 35px rgba(120, 190, 255, 1),
+        0 0 55px rgba(120, 190, 255, 0.7);
+}
+
+.interloper:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 8px;
+    border-radius: 50%;
+}
+
+
+/* =====================================
+   SUPERNOVA
+===================================== */
+
+.solar-screen.supernova-active .sun {
+    animation: supernovaGlow 1.5s ease-in-out infinite alternate;
+}
+
+.solar-screen.supernova-active .sun-core {
+    background: radial-gradient(circle, #ffffff, #fff4bd 35%, #ffb13b 70%, #f07822);
+    animation: supernovaCore 1.5s ease-in-out infinite alternate;
+}
+
+.solar-screen.supernova-active .counter-time {
+    color: #ff765e;
+    text-shadow: 0 0 15px #ff392b;
+}
+
+@keyframes supernovaGlow {
+    from {
+        box-shadow:
+            0 0 40px rgba(255, 190, 100, 0.9),
+            0 0 100px rgba(255, 100, 35, 0.6);
+    }
+    to {
+        box-shadow:
+            0 0 100px rgba(255, 240, 190, 1),
+            0 0 220px rgba(255, 100, 35, 0.9);
+    }
+}
+
+@keyframes supernovaCore {
+    from { transform: scale(1); }
+    to { transform: scale(1.7); }
+}
+
+
+/* =====================================
+   ÓRBITA 4 - ESPINOSCURO
+===================================== */
+
+.orbit-4 {
+    width: 82%;
+    height: 82%;
+    animation-duration: 95s;
+}
+
+.orbit-4 .planet {
+    animation-duration: 95s;
+}
+
+
+/* =====================================
+   TRANSICIÓN DE SALIDA DEL SISTEMA
+===================================== */
+
+.solar-screen.cinematic-exit {
+    opacity: 0;
+    transform: scale(1.35);
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+
+/* =====================================
+   ESCENA CINEMATOGRÁFICA
+===================================== */
+
+.final-sequence {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    overflow: hidden;
+    background: #02030a;
+    color: var(--text);
+}
+
+
+/* =====================================
+   VIAJE ESPACIAL
+===================================== */
+
+.warp-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #172b50 0%, #080d20 35%, #02030a 75%);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.warp-stars {
+    position: absolute;
+    inset: -100%;
+    background-image:
+        radial-gradient(2px 2px at 10% 20%, #ffffff, transparent),
+        radial-gradient(2px 2px at 30% 60%, #9fcaff, transparent),
+        radial-gradient(1px 1px at 70% 25%, #ffffff, transparent),
+        radial-gradient(2px 2px at 85% 80%, #b4d7ff, transparent),
+        radial-gradient(1px 1px at 50% 50%, #ffffff, transparent);
+    background-size: 180px 180px;
+    animation: warpStars 1.4s linear infinite;
+}
+
+@keyframes warpStars {
+    from { transform: scale(0.3) rotate(0deg); opacity: 0.2; }
+    to { transform: scale(2.5) rotate(12deg); opacity: 1; }
+}
+
+.warp-tunnel {
+    position: absolute;
+    width: min(80vw, 700px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(142, 188, 255, 0.35);
+    box-shadow:
+        0 0 60px rgba(95, 150, 255, 0.25),
+        inset 0 0 80px rgba(95, 150, 255, 0.15);
+    animation: warpTunnel 4s ease-in-out infinite;
+}
+
+.warp-tunnel::before,
+.warp-tunnel::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgba(114, 223, 185, 0.35);
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(114, 223, 185, 0.2);
+}
+
+.warp-tunnel::after {
+    inset: 25%;
+    border-color: rgba(142, 188, 255, 0.55);
+    animation: warpInner 3s linear infinite;
+}
+
+@keyframes warpTunnel {
+    0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.4; }
+    50% { transform: scale(1.25) rotate(180deg); opacity: 1; }
+}
+
+@keyframes warpInner {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(-360deg) scale(1.15); }
+}
+
+.warp-message {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-align: center;
+    text-shadow: 0 0 18px rgba(114, 223, 185, 0.6);
+}
+
+.warp-subtitle {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    color: #a7b5ca;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.warp-scene-ending {
+    opacity: 0;
+    transform: scale(2);
+}
+
+
+/* =====================================
+   EL OJO DEL UNIVERSO
+===================================== */
+
+.eye-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(54, 70, 130, 0.35), transparent 35%),
+        radial-gradient(ellipse at 50% 50%, #11132d 0%, #080a18 45%, #02030a 100%);
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.eye-scene-active {
+    opacity: 1;
+}
+
+.eye-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(1px 1px at 15% 25%, #ffffff, transparent),
+        radial-gradient(2px 2px at 35% 70%, #a6c8ff, transparent),
+        radial-gradient(1px 1px at 75% 20%, #ffffff, transparent),
+        radial-gradient(2px 2px at 85% 65%, #d4e5ff, transparent),
+        radial-gradient(1px 1px at 50% 85%, #ffffff, transparent);
+    background-size: 240px 220px;
+    animation: eyeStarsDrift 80s linear infinite;
+}
+
+@keyframes eyeStarsDrift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-220px); }
+}
+
+.eye-heading {
+    position: relative;
+    z-index: 3;
+    margin-top: 20px;
+    text-align: center;
+    animation: eyeHeadingAppear 2s ease both;
+}
+
+.eye-heading p {
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.eye-heading h1 {
+    margin: 15px 0;
+    color: #e2e8ff;
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-shadow: 0 0 35px rgba(142, 188, 255, 0.55);
+}
+
+.eye-heading span {
+    color: #a3aec9;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes eyeHeadingAppear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* =====================================
+   ANIMACIÓN DEL OJO
+===================================== */
+
+.eye-interact {
+    position: relative;
+    width: min(65vw, 330px);
+    aspect-ratio: 1;
+    margin: 25px 0;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform 1s ease, filter 1s ease;
+    z-index: 4;
+}
+
+.eye-interact:hover {
+    transform: scale(1.06);
+    filter: brightness(1.25);
+}
+
+.eye-outer-ring,
+.eye-middle-ring,
+.eye-inner-ring,
+.eye-core,
+.eye-energy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.eye-outer-ring {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(142, 188, 255, 0.45);
+    box-shadow:
+        0 0 30px rgba(142, 188, 255, 0.25),
+        inset 0 0 30px rgba(142, 188, 255, 0.12);
+    animation: eyeRingRotate 28s linear infinite;
+}
+
+.eye-outer-ring::before,
+.eye-outer-ring::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border: 1px dashed rgba(114, 223, 185, 0.4);
+    border-radius: 50%;
+}
+
+.eye-outer-ring::after {
+    inset: 18%;
+    border-style: solid;
+    border-color: rgba(142, 188, 255, 0.25);
+}
+
+.eye-middle-ring {
+    width: 72%;
+    height: 72%;
+    border: 2px solid rgba(114, 223, 185, 0.5);
+    box-shadow: 0 0 35px rgba(114, 223, 185, 0.2);
+    animation: eyeRingRotate 18s linear infinite reverse;
+}
+
+.eye-inner-ring {
+    width: 48%;
+    height: 48%;
+    border: 1px solid rgba(220, 230, 255, 0.75);
+    box-shadow:
+        0 0 30px rgba(142, 188, 255, 0.6),
+        inset 0 0 25px rgba(142, 188, 255, 0.3);
+    animation: eyeInnerPulse 4s ease-in-out infinite alternate;
+}
+
+.eye-core {
+    width: 27%;
+    height: 27%;
+    background:
+        radial-gradient(circle at 35% 30%, #ffffff, #b9d6ff 20%, #748fe0 48%, #292c69 75%, #080a20 100%);
+    box-shadow:
+        0 0 25px #a8caff,
+        0 0 70px rgba(117, 153, 255, 0.8),
+        0 0 130px rgba(114, 223, 185, 0.35);
+    animation: eyeCorePulse 3.5s ease-in-out infinite alternate;
+}
+
+.eye-energy {
+    width: 115%;
+    height: 115%;
+    border: 1px solid rgba(114, 223, 185, 0.12);
+    box-shadow: 0 0 60px rgba(114, 223, 185, 0.12);
+    animation: eyeEnergyPulse 5s ease-in-out infinite;
+}
+
+@keyframes eyeRingRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes eyeInnerPulse {
+    from { transform: translate(-50%, -50%) scale(0.94); opacity: 0.6; }
+    to { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+@keyframes eyeCorePulse {
+    from { transform: translate(-50%, -50%) scale(0.85); filter: brightness(0.8); }
+    to { transform: translate(-50%, -50%) scale(1.12); filter: brightness(1.4); }
+}
+
+@keyframes eyeEnergyPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.2; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+}
+
+.eye-instruction {
+    position: relative;
+    z-index: 3;
+    margin-bottom: 25px;
+    color: var(--green);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-align: center;
+    animation: signalPulse 2s infinite;
+}
+
+.eye-instruction p {
+    margin-top: 10px;
+    color: #9daac5;
+    font-size: 8px;
+    letter-spacing: 3px;
+}
+
+.eye-interacted {
+    transform: scale(1.25);
+    filter: brightness(1.7);
+    animation: eyeContact 1.8s ease forwards;
+}
+
+@keyframes eyeContact {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.35); filter: brightness(2.2); }
+    100% { transform: scale(1.12); filter: brightness(1.6); }
+}
+
+
+/* =====================================
+   REVELACIÓN DEL OJO
+===================================== */
+
+.eye-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 25px;
+    background: rgba(2, 4, 13, 0.82);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+}
+
+.eye-reveal-active {
+    animation: revealAppear 1.8s ease forwards;
+}
+
+.eye-reveal-content {
+    width: min(100%, 680px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px;
+    border: 1px solid rgba(142, 188, 255, 0.3);
+    background: rgba(8, 13, 30, 0.94);
+    box-shadow:
+        0 0 70px rgba(75, 105, 200, 0.16),
+        inset 0 0 35px rgba(114, 223, 185, 0.035);
+    text-align: left;
+}
+
+.eye-reveal-content h2 {
+    margin-top: 18px;
+    color: #c5d9ff;
+    font-size: clamp(21px, 3vw, 30px);
+    letter-spacing: 3px;
+    font-weight: 400;
+}
+
+.eye-reveal-content > p:not(.modal-label) {
+    margin-top: 17px;
+    color: #c2cde0;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.eye-reveal-content .eye-emotional {
+    margin-top: 25px !important;
+    color: #e2e8f8 !important;
+    font-size: 14px !important;
+    font-style: italic;
+}
+
+.eye-reveal-content .eye-signature {
+    margin-top: 25px !important;
+    color: var(--green) !important;
+    font-size: 13px !important;
+    line-height: 1.9;
+}
+
+@keyframes revealAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.eye-scene-ending {
+    opacity: 0;
+    transition: opacity 1.8s ease;
+}
+
+
+/* =====================================
+   PANTALLA NEGRA
+===================================== */
+
+.blackout-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    opacity: 0;
+}
+
+.blackout-active {
+    animation: blackoutAppear 1.8s ease forwards;
+}
+
+.blackout-scene p {
+    color: #596174;
+    font-size: 9px;
+    letter-spacing: 5px;
+    animation: blackoutText 2.5s ease forwards;
+}
+
+@keyframes blackoutAppear {
+    to { opacity: 1; }
+}
+
+@keyframes blackoutText {
+    0%, 100% { opacity: 0; }
+    40% { opacity: 0.8; }
+}
+
+
+/* =====================================
+   VÍDEO FINAL
+===================================== */
+
+.final-video-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px;
+    background: #000;
+    opacity: 0;
+}
+
+.final-video-active {
+    animation: videoAppear 2s ease forwards;
+}
+
+#finalVideo {
+    display: block;
+    width: min(94vw, 1100px);
+    max-height: 82vh;
+    background: #000;
+    object-fit: contain;
+    box-shadow: 0 0 50px rgba(80, 100, 160, 0.15);
+}
+
+.play-final-video {
+    padding: 15px 28px;
+    color: #07101a;
+    background: var(--green);
+    border: none;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.play-final-video:hover {
+    background: #b0ffe1;
+    box-shadow: 0 0 25px rgba(114, 223, 185, 0.35);
+}
+
+@keyframes videoAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+/* =====================================
+   AJUSTES DE INTERACCIÓN
+===================================== */
+
+.solar-map .orbit,
+.solar-map .sun,
+.solar-map .planet-surface,
+.solar-map .planet-name,
+.solar-map .sand-stream,
+.solar-map .brittle-moon-orbit,
+.solar-map .brittle-moon {
+    pointer-events: none;
+}
+
+.solar-map button.planet {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    position: absolute;
+    z-index: 20;
+}
+
+.solar-map .interloper {
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+
+/* =====================================
    ADAPTACIÓN A MÓVILES
 ===================================== */
 
 @media (max-width: 600px) {
 
-    .welcome-screen h1 {
-        font-size: 32px;
-    }
-
-    .project-number {
-        font-size: 8px;
-    }
-
-    .subtitle {
-        font-size: 9px;
-    }
+    .welcome-screen h1 { font-size: 32px; }
+    .project-number { font-size: 8px; }
+    .subtitle { font-size: 9px; }
 
     .mission-info {
         padding: 15px 20px;
@@ -945,19 +1762,23 @@ button {
 
     .top-bar {
         padding: 12px 5px;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 12px;
     }
 
-    .header-title {
-        font-size: 9px;
+    .header-title { font-size: 9px; }
+    .mission-status { font-size: 8px; }
+
+    .supernova-counter {
+        order: 3;
+        width: 100%;
     }
 
-    .mission-status {
-        font-size: 8px;
-    }
+    .counter-time { font-size: 22px; }
+    .counter-label { font-size: 7px; }
 
-    .solar-heading h2 {
-        font-size: 22px;
-    }
+    .solar-heading h2 { font-size: 22px; }
 
     .solar-map {
         width: 96vw;
@@ -989,24 +1810,267 @@ button {
         height: 34px;
     }
 
-    .twin-moon-orbit {
-        width: 94px;
-        height: 94px;
+    .twin-system .twin-planet-ember { left: -27px; }
+    .twin-system .twin-planet-ash { left: 27px; }
+
+    .twin-system .sand-stream {
+        width: 105px;
+        height: 5px;
     }
 
-    .twin-moon-orbit .sand-stream {
-        width: 7px;
+    .interloper {
+        transform: scale(0.75);
+        transform-origin: left center;
+    }
+
+    .orbit-4 {
+        width: 82%;
+        height: 82%;
     }
 
     .modal-content {
         padding: 30px 22px;
     }
 
-    .welcome-message h2 {
-        font-size: 19px;
+    .welcome-message h2 { font-size: 19px; }
+    .welcome-signal { font-size: 8px; }
+
+    .eye-heading h1 {
+        letter-spacing: 3px;
     }
 
-    .welcome-signal {
-        font-size: 8px;
+    .eye-heading span {
+        font-size: 7px;
+        letter-spacing: 1px;
     }
+
+    .eye-interact {
+        width: min(68vw, 260px);
+    }
+
+    .eye-reveal {
+        padding: 12px;
+    }
+
+    .eye-reveal-content {
+        padding: 25px 20px;
+    }
+
+    .eye-reveal-content > p:not(.modal-label) {
+        font-size: 12px;
+    }
+
+    #finalVideo {
+        width: 100%;
+        max-height: 75vh;
+    }
+
+}
+
+
+/* =====================================
+   ACCESIBILIDAD: MENOS MOVIMIENTO
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .warp-stars,
+    .warp-tunnel,
+    .eye-stars,
+    .eye-outer-ring,
+    .eye-middle-ring,
+    .eye-inner-ring,
+    .eye-core,
+    .eye-energy {
+        animation-duration: 20s;
+    }
+
+}
+
+/* =====================================
+   REPRODUCTOR MUSICAL DE LA NAVE
+===================================== */
+
+.music-player {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 80;
+    width: min(310px, calc(100vw - 30px));
+    padding: 18px;
+    border: 1px solid rgba(142, 188, 255, 0.3);
+    background: rgba(7, 13, 27, 0.94);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        0 0 30px rgba(55, 110, 190, 0.12),
+        inset 0 0 20px rgba(142, 188, 255, 0.025);
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        filter 1s ease;
+}
+
+.music-player-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(142, 188, 255, 0.16);
+    color: var(--green);
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.music-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+    animation: signalPulse 1.5s infinite;
+}
+
+.music-track-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 15px;
+}
+
+.music-track-label {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.music-track-info strong {
+    color: var(--text);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 17px;
+}
+
+.music-controls button {
+    width: 35px;
+    height: 35px;
+    border: 1px solid rgba(142, 188, 255, 0.25);
+    border-radius: 50%;
+    color: var(--blue);
+    background: rgba(142, 188, 255, 0.06);
+    font-size: 11px;
+    transition: 0.25s;
+}
+
+.music-controls button:hover {
+    color: #07101a;
+    background: var(--green);
+    border-color: var(--green);
+    box-shadow: 0 0 15px rgba(114, 223, 185, 0.3);
+    transform: scale(1.08);
+}
+
+#toggleMusic {
+    width: 43px;
+    height: 43px;
+    color: #07101a;
+    background: var(--green);
+    border-color: var(--green);
+    font-size: 14px;
+}
+
+.music-progress-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+}
+
+.music-progress-container span {
+    min-width: 30px;
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 9px;
+    font-variant-numeric: tabular-nums;
+}
+
+.music-progress-container input,
+.music-volume-container input {
+    width: 100%;
+    height: 4px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.music-volume-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.music-volume-container span {
+    min-width: 48px;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.music-status {
+    margin-top: 13px;
+    color: var(--green);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    text-align: center;
+}
+
+.music-player-ending {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+    pointer-events: none;
+}
+
+
+/* =====================================
+   ADAPTACIÓN DEL REPRODUCTOR
+===================================== */
+
+@media (max-width: 600px) {
+
+    .music-player {
+        right: 10px;
+        bottom: 10px;
+        width: min(270px, calc(100vw - 20px));
+        padding: 13px;
+    }
+
+    .music-track-info strong {
+        font-size: 10px;
+    }
+
+    .music-controls {
+        margin-top: 12px;
+    }
+
+    .music-controls button {
+        width: 32px;
+        height: 32px;
+    }
+
+    #toggleMusic {
+        width: 39px;
+        height: 39px;
+    }
+
+    .music-progress-container {
+        margin-top: 12px;
+    }
+
 }

@@ -1,1043 +1,486 @@
-/* =====================================
-   PROJECT: HAPPY BIRTHDAY
-   ESTILOS GENERALES
-===================================== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --background: #070b16;
-    --blue: #8ebcff;
-    --green: #72dfb9;
-    --text: #e7efff;
-    --muted: #8290a8;
-    --panel: rgba(12, 21, 39, 0.96);
-}
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-button {
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.hidden {
-    display: none !important;
-}
-
-
-/* =====================================
-   FONDO ESPACIAL
-===================================== */
-
-.stars {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-
-    background-image:
-        radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
-        radial-gradient(1px 1px at 90px 80px, #ffffff, transparent),
-        radial-gradient(2px 2px at 160px 150px, #b5d5ff, transparent),
-        radial-gradient(1px 1px at 230px 40px, #ffffff, transparent),
-        radial-gradient(2px 2px at 300px 200px, #ffffff, transparent);
-
-    background-size: 350px 250px;
-    animation: starsMove 100s linear infinite;
-}
-
-.nebula {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background:
-        radial-gradient(
-            ellipse at 20% 30%,
-            rgba(35, 75, 140, 0.20),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 80% 70%,
-            rgba(100, 40, 120, 0.14),
-            transparent 45%
-        );
-}
-
-@keyframes starsMove {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-250px);
-    }
-}
-
-
-/* =====================================
-   PANTALLA DE BIENVENIDA
-===================================== */
-
-.welcome-screen {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-.transmission {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--green);
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 30px;
-}
-
-.signal {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 12px var(--green);
-    animation: signalPulse 1.5s infinite;
-}
-
-@keyframes signalPulse {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.3;
-    }
-}
-
-.project-number {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-.welcome-screen h1 {
-    font-size: clamp(32px, 6vw, 65px);
-    letter-spacing: 5px;
-    line-height: 1.3;
-    font-weight: 300;
-}
-
-.welcome-screen h1 span {
-    display: block;
-    color: var(--blue);
-    text-shadow: 0 0 25px rgba(100, 160, 255, 0.35);
-}
-
-.subtitle {
-    margin-top: 20px;
-    color: #a7b5ca;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-.mission-info {
-    margin-top: 40px;
-    padding: 20px 35px;
-    border: 1px solid rgba(142, 188, 255, 0.2);
-    background: rgba(12, 21, 39, 0.65);
-    text-align: left;
-}
-
-.mission-info p {
-    margin: 10px 0;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.mission-info span {
-    color: var(--green);
-}
-
-#welcomeScreen > button {
-    margin-top: 35px;
-    padding: 16px 35px;
-    color: #07101a;
-    background: var(--green);
-    border: none;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    transition: 0.3s;
-}
-
-#welcomeScreen > button:hover {
-    background: #b0ffe1;
-    box-shadow: 0 0 25px rgba(114, 223, 185, 0.35);
-    transform: translateY(-3px);
-}
-
-.bottom-text {
-    margin-top: 45px;
-    color: #59677f;
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-
-/* =====================================
-   SISTEMA SOLAR
-===================================== */
-
-.solar-screen {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-}
-
-.top-bar {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 20px;
-    border-bottom: 1px solid rgba(142, 188, 255, 0.15);
-}
-
-.header-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.mission-status {
-    color: var(--green);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.solar-heading {
-    text-align: center;
-    margin-top: 35px;
-}
-
-.solar-heading > p:first-child {
-    color: var(--green);
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-.solar-heading h2 {
-    margin: 12px 0;
-    font-size: 27px;
-    letter-spacing: 5px;
-    font-weight: 400;
-}
-
-.solar-heading > p:last-child {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-
-/* =====================================
-   MAPA Y ÓRBITAS
-
-   Todo el tamaño del sistema sale de --map.
-   Así los planetas, las órbitas y el sistema
-   doble escalan juntos y siempre caben.
-===================================== */
-
-.solar-map {
-    /* Tamaño del mapa (siempre cuadrado) */
-    --map: min(92vw, 760px);
-
-    /* Tamaño de los planetas normales */
-    --planet: clamp(26px, calc(var(--map) * 0.056), 46px);
-
-    /* Sistema doble */
-    --twin-size: calc(var(--planet) * 0.9);
-
-    /* Distancia entre los centros de Brasas y Ceniza */
-    --twin-gap: max(
-        calc(var(--map) * 0.088),
-        calc(var(--twin-size) * 1.7)
-    );
-
-    /* Radio de la órbita exterior: calculado para no salirse del mapa */
-    --twin-radius: calc(
-        var(--map) / 2
-        - var(--twin-gap)
-        - var(--twin-size) / 2
-        - 4px
-    );
-
-    /* Duración de una vuelta de Ceniza alrededor de Brasas */
-    --moon-period: 16s;
-
-    position: relative;
-    width: var(--map);
-    height: var(--map);
-    margin: 30px auto 45px;
-    flex-shrink: 0;
-    overflow: visible;
-    isolation: isolate;
-}
-
-/*
-   Las órbitas son solo guías visuales:
-   no deben interceptar clics. Los planetas sí.
-*/
-.orbit {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    border: 1px solid rgba(142, 188, 255, 0.19);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    animation: orbitRotation linear infinite;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.orbit-1 {
-    width: 21%;
-    height: 21%;
-    animation-duration: 35s;
-}
-
-.orbit-2 {
-    width: 33%;
-    height: 33%;
-    animation-duration: 50s;
-}
-
-.orbit-3 {
-    width: 44%;
-    height: 44%;
-    animation-duration: 65s;
-}
-
-/* La pareja completa orbita alrededor del sol */
-
-.twin-orbit {
-    width: calc(var(--twin-radius) * 2);
-    height: calc(var(--twin-radius) * 2);
-    animation-duration: 85s;
-}
-
-/*
-   Punto de anclaje del sistema doble (coincide con el centro de Brasas).
-   Viaja por la órbita exterior y contrarrota para no girar con ella,
-   de modo que el movimiento de Ceniza queda independiente.
-*/
-.twin-system {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 0;
-    height: 0;
-    z-index: 3;
-    pointer-events: none;
-    animation: planetCounterRotation 85s linear infinite;
-}
-
-@keyframes orbitRotation {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-}
-
-
-/* =====================================
-   PLANETAS - ESTÉTICA DE EXPLORACIÓN
-===================================== */
-
-/*
-   Se centra con la propiedad "translate" (no con transform)
-   para que la contrarrotación no desplace al planeta de su órbita.
-*/
-.planet {
-    position: absolute;
-    top: 0;
-    left: 50%;
-
-    width: var(--planet);
-    height: var(--planet);
-
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-
-    background: transparent;
-    translate: -50% -50%;
-
-    animation: planetCounterRotation linear infinite;
-
-    transition: filter 0.3s, scale 0.3s;
-    z-index: 3;
-    pointer-events: auto;
-}
-
-/* Contrarrotación sincronizada con cada órbita */
-
-.orbit-1 .planet {
-    animation-duration: 35s;
-}
-
-.orbit-2 .planet {
-    animation-duration: 50s;
-}
-
-.orbit-3 .planet {
-    animation-duration: 65s;
-}
-
-/* Los gemelos son algo más pequeños */
-
-.twin-planet {
-    width: var(--twin-size);
-    height: var(--twin-size);
-}
-
-/*
-   Gemelo Brasas es el centro del sistema doble.
-   No necesita contrarrotación propia: ya la hace twin-system.
-*/
-.twin-system .twin-planet-ember {
-    top: 0;
-    left: 0;
-    animation: none;
-    z-index: 4;
-}
-
-/*
-   Órbita local de Gemelo Ceniza alrededor de Gemelo Brasas.
-   Está centrada exactamente en Brasas.
-*/
-.twin-moon-orbit {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc(var(--twin-gap) * 2);
-    height: calc(var(--twin-gap) * 2);
-    border: 1px solid rgba(245, 196, 107, 0.28);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    animation: twinMoonRotation var(--moon-period) linear infinite;
-    z-index: 3;
-    pointer-events: none;
-}
-
-/*
-   Ceniza ocupa la parte superior de su órbita local.
-   Su contrarrotación dura lo mismo que la órbita local.
-*/
-.twin-moon-orbit .twin-planet-ash {
-    top: 0;
-    left: 50%;
-    animation: planetCounterRotation var(--moon-period) linear infinite;
-    z-index: 4;
-}
-
-/*
-   Corriente de arena: va desde el centro de Ceniza hasta el centro de
-   Brasas. Está dentro de la órbita local, así que gira con Ceniza y
-   siempre queda unida a los dos planetas. Fluye de Ceniza hacia Brasas.
-*/
-.twin-moon-orbit .sand-stream {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: calc(var(--twin-size) * 0.42);
-    height: 50%;
-    transform: translateX(-50%);
-    border-radius: 10px;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(90, 45, 15, 0.55),
-            rgba(255, 232, 160, 0.35) 50%,
-            rgba(90, 45, 15, 0.55)
-        ),
-        repeating-linear-gradient(
-            180deg,
-            #f5c46b 0 6px,
-            #c98a3b 6px 11px,
-            #f0b95f 11px 18px
-        );
-    background-size: 100% 100%, 100% 18px;
-    filter: drop-shadow(0 0 7px rgba(238, 174, 83, 0.8));
-    animation: sandFlow 0.9s linear infinite;
-    z-index: 2;
-    pointer-events: none;
-}
-
-@keyframes twinMoonRotation {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
-    }
-
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
-    }
-}
-
-@keyframes sandFlow {
-    from {
-        background-position: 0 0, 0 0;
-    }
-
-    to {
-        background-position: 0 0, 0 18px;
-    }
-}
-
-/* Sol central */
-
-.sun {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 76px;
-    height: 76px;
-    transform: translate(-50%, -50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(255, 190, 75, 0.35),
-        rgba(255, 130, 35, 0.12) 55%,
-        transparent 75%
-    );
-    box-shadow:
-        0 0 25px rgba(255, 166, 55, 0.7),
-        0 0 65px rgba(255, 130, 35, 0.35);
-    z-index: 5;
-    pointer-events: none;
-}
-
-.sun-core {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle at 35% 35%,
-        #fff4bd,
-        #ffc04d 45%,
-        #f07822 100%
-    );
-    box-shadow:
-        0 0 20px #ffbd52,
-        0 0 45px rgba(255, 140, 35, 0.8);
-    animation: sunPulse 3s ease-in-out infinite alternate;
-}
-
-@keyframes sunPulse {
-    from {
-        transform: scale(0.96);
-    }
-
-    to {
-        transform: scale(1.05);
-    }
-}
-
-.planet:hover {
-    scale: 1.18;
-    filter: brightness(1.2);
-    z-index: 10;
-}
-
-/* SUPERFICIE GENERAL */
-
-.planet-surface {
-    position: absolute;
-    inset: 0;
-
-    display: block;
-    overflow: hidden;
-
-    border-radius: 50%;
-    box-shadow:
-        inset -10px -5px 15px rgba(0, 0, 0, 0.7),
-        inset 4px 3px 8px rgba(255, 255, 255, 0.25),
-        0 0 18px rgba(150, 180, 220, 0.12);
-}
-
-/* RELIEVE Y TEXTURA */
-
-.planet-surface::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    border-radius: 50%;
-    opacity: 0.9;
-}
-
-.planet-surface::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    border-radius: 50%;
-
-    background:
-        linear-gradient(
-            110deg,
-            rgba(255,255,255,0.22),
-            transparent 35%,
-            transparent 60%,
-            rgba(0,0,0,0.35)
-        );
-}
-
-/* TIMBER HEARTH - BOSQUES Y OCÉANOS */
-
-.planet-1 .planet-surface {
-    background:
-        radial-gradient(ellipse at 30% 25%, #7cbfba 0 10%, transparent 11%),
-        radial-gradient(ellipse at 65% 60%, #427d48 0 19%, transparent 20%),
-        radial-gradient(ellipse at 25% 75%, #a5a75d 0 15%, transparent 16%),
-        radial-gradient(circle at 40% 40%, #5797b2, #285b78 75%);
-}
-
-.planet-1 .planet-surface::before {
-    background:
-        radial-gradient(ellipse at 70% 25%, #759b49 0 15%, transparent 16%),
-        radial-gradient(ellipse at 30% 50%, #9aab63 0 12%, transparent 13%),
-        radial-gradient(ellipse at 75% 75%, #4e803c 0 13%, transparent 14%);
-    filter: blur(1px);
-}
-
-/* BRITTLE HOLLOW - ROCA Y CRÁTERES */
-
-.planet-2 .planet-surface {
-    background:
-        radial-gradient(circle at 30% 30%, #9c8b7b 0 7%, transparent 8%),
-        radial-gradient(circle at 70% 60%, #b39a81 0 12%, transparent 13%),
-        radial-gradient(circle at 40% 75%, #75685d 0 9%, transparent 10%),
-        radial-gradient(circle at 40% 35%, #9b806b, #453b3b 75%);
-}
-
-.planet-2 .planet-surface::before {
-    background:
-        radial-gradient(circle at 70% 25%, #493e3b 0 12%, transparent 13%),
-        radial-gradient(circle at 25% 70%, #51443c 0 15%, transparent 16%),
-        radial-gradient(circle at 45% 45%, transparent 0 20%, rgba(35, 29, 30, 0.3) 21%);
-}
-
-/* GIANT'S DEEP - OCÉANO Y TORMENTAS */
-
-.planet-3 .planet-surface {
-    background:
-        radial-gradient(ellipse at 35% 35%, #a4c76d 0 10%, transparent 11%),
-        radial-gradient(ellipse at 65% 65%, #4d9d80 0 18%, transparent 19%),
-        linear-gradient(135deg, #5cb1a0, #246e83 55%, #17445f);
-}
-
-.planet-3 .planet-surface::before {
-    background:
-        repeating-linear-gradient(
-            155deg,
-            transparent 0 7px,
-            rgba(184, 218, 125, 0.35) 8px 11px,
-            transparent 13px 17px
-        );
-    filter: blur(2px);
-    transform: rotate(-15deg) scale(1.3);
-}
-
-/* ASH TWIN - ARENA Y DESIERTO */
-
-.planet-4 .planet-surface {
-    background:
-        radial-gradient(ellipse at 30% 35%, #d9b477 0 12%, transparent 13%),
-        radial-gradient(ellipse at 70% 65%, #a96a3d 0 18%, transparent 19%),
-        linear-gradient(140deg, #e0b56d, #a9673c 65%, #693b2c);
-}
-
-.planet-4 .planet-surface::before {
-    background:
-        repeating-linear-gradient(
-            25deg,
-            transparent 0 8px,
-            rgba(105, 54, 35, 0.25) 9px 11px,
-            transparent 12px 18px
-        );
-    transform: rotate(20deg) scale(1.3);
-}
-
-/* EMBER TWIN - ARENA ROJIZA */
-
-.planet-5 .planet-surface {
-    background:
-        radial-gradient(circle at 25% 30%, #e8a56c 0 10%, transparent 11%),
-        radial-gradient(ellipse at 70% 70%, #8f4937 0 18%, transparent 19%),
-        linear-gradient(145deg, #c47b50, #8b4937 65%, #542d2a);
-}
-
-.planet-5 .planet-surface::before {
-    background:
-        radial-gradient(ellipse at 65% 25%, #e0a16c 0 14%, transparent 15%),
-        radial-gradient(ellipse at 30% 70%, #6f3a32 0 17%, transparent 18%),
-        repeating-linear-gradient(
-            120deg,
-            transparent 0 12px,
-            rgba(65, 34, 30, 0.18) 13px 15px
-        );
-}
-
-/* NOMBRES DE LOS PLANETAS */
-
-.planet-name {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    color: #d7e3ef;
-    font-size: 8px;
-    font-weight: bold;
-    letter-spacing: 1px;
-
-    white-space: nowrap;
-    text-shadow: 0 2px 5px #000;
-    z-index: 3;
-}
-
-/* PLANETA DESCUBIERTO */
-
-.planet.discovered .planet-surface {
-    outline: 2px solid #72dfb9;
-    outline-offset: 4px;
-    box-shadow: 0 0 20px rgba(114, 223, 185, 0.55);
-}
-
-/* Contrarrotación para mantener los planetas orientados */
-
-@keyframes planetCounterRotation {
-    from {
-        rotate: 0deg;
-    }
-
-    to {
-        rotate: -360deg;
-    }
-}
-
-
-/* =====================================
-   PROGRESO DE EXPLORACIÓN
-===================================== */
-
-.exploration-panel {
-    width: min(90%, 500px);
-    margin: 10px auto 20px;
-    padding: 20px;
-    border: 1px solid rgba(142, 188, 255, 0.2);
-    background: rgba(12, 21, 39, 0.75);
-}
-
-.panel-label {
-    color: var(--green);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.exploration-panel h3 {
-    margin-top: 10px;
-    color: var(--text);
-    font-size: 12px;
-    font-weight: normal;
-    letter-spacing: 1px;
-}
-
-.progress-track {
-    width: 100%;
-    height: 5px;
-    margin-top: 15px;
-    overflow: hidden;
-    background: #202b40;
-}
-
-#progressBar {
-    width: 0%;
-    height: 100%;
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
-    transition: width 0.4s;
-}
-
-.solar-footer {
-    margin: 15px 0 25px;
-    color: #59677f;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-align: center;
-}
-
-
-/* =====================================
-   VENTANAS MODALES
-===================================== */
-
-.modal {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(2, 5, 12, 0.88);
-    backdrop-filter: blur(8px);
-}
-
-.modal-content {
-    position: relative;
-    width: min(100%, 520px);
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 40px;
-    border: 1px solid rgba(142, 188, 255, 0.35);
-    background: var(--panel);
-    box-shadow: 0 0 45px rgba(50, 100, 180, 0.12);
-}
-
-.close-modal {
-    position: absolute;
-    top: 15px;
-    right: 18px;
-    color: var(--muted);
-    background: none;
-    border: none;
-    font-size: 20px;
-}
-
-.close-modal:hover {
-    color: white;
-}
-
-.modal-label {
-    color: var(--green);
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-.modal-number {
-    margin-top: 25px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.modal-content h2 {
-    margin-top: 12px;
-    color: var(--blue);
-    font-size: 25px;
-    letter-spacing: 3px;
-}
-
-.modal-divider {
-    width: 100%;
-    height: 1px;
-    margin: 25px 0;
-    background: rgba(142, 188, 255, 0.25);
-}
-
-.modal-description {
-    color: #c1ccdf;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.modal-observation {
-    margin-top: 25px;
-    padding: 18px;
-    border-left: 2px solid var(--green);
-    background: rgba(114, 223, 185, 0.05);
-}
-
-.modal-observation span {
-    color: var(--green);
-    font-size: 9px;
-    letter-spacing: 1px;
-}
-
-.modal-observation p {
-    margin-top: 12px;
-    color: #c1ccdf;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.modal-button {
-    width: 100%;
-    margin-top: 25px;
-    padding: 15px;
-    color: #07101a;
-    background: var(--green);
-    border: none;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    transition: 0.3s;
-}
-
-.modal-button:hover {
-    background: #b0ffe1;
-    box-shadow: 0 0 20px rgba(114, 223, 185, 0.3);
-}
-
-
-/* =====================================
-   MODAL DE BIENVENIDA
-===================================== */
-
-.welcome-message {
-    text-align: center;
-    border-color: #72dfb9;
-    box-shadow:
-        0 0 35px rgba(80, 190, 160, 0.12),
-        inset 0 0 25px rgba(80, 190, 160, 0.04);
-}
-
-.welcome-message h2 {
-    margin-top: 25px;
-    font-size: 23px;
-    line-height: 1.5;
-    color: #b7d9ff;
-    letter-spacing: 2px;
-}
-
-.welcome-signal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-    color: var(--green);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.welcome-message .modal-description {
-    line-height: 1.9;
-    text-align: center;
-}
-
-.welcome-message .modal-observation {
-    text-align: left;
-}
-
-.welcome-footer {
-    margin-top: 22px;
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-
-/* =====================================
-   ADAPTACIÓN A MÓVILES
-===================================== */
-
-@media (max-width: 600px) {
-
-    .welcome-screen h1 {
-        font-size: 32px;
-    }
-
-    .project-number {
-        font-size: 8px;
-    }
-
-    .subtitle {
-        font-size: 9px;
-    }
-
-    .mission-info {
-        padding: 15px 20px;
-    }
-
-    .top-bar {
-        padding: 12px 5px;
-    }
-
-    .header-title {
-        font-size: 9px;
-    }
-
-    .mission-status {
-        font-size: 8px;
-    }
-
-    .solar-heading h2 {
-        font-size: 22px;
-    }
-
-    .solar-map {
-        --map: min(96vw, 520px);
-        margin-top: 30px;
-        margin-bottom: 40px;
-    }
-
-    .planet-name {
-        font-size: 6px;
-        letter-spacing: 0.5px;
-    }
-
-    .sun {
-        width: 40px;
-        height: 40px;
-    }
-
-    .sun-core {
-        width: 26px;
-        height: 26px;
-    }
-
-    .modal-content {
-        padding: 30px 22px;
-    }
-
-    .welcome-message h2 {
-        font-size: 19px;
-    }
-
-    .welcome-signal {
-        font-size: 8px;
-    }
-}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT: HAPPY BIRTHDAY</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <!-- AUDIO DE LA MISIÓN -->
+    <audio id="backgroundMusic" preload="auto"></audio>
+
+
+    <!-- PANTALLA DE BIENVENIDA -->
+
+    <main id="welcomeScreen" class="welcome-screen">
+
+        <div class="transmission">
+            <span class="signal"></span>
+            TRANSMISIÓN RECIBIDA
+        </div>
+
+        <p class="project-number">PROYECTO ESPECIAL Nº 001</p>
+
+        <h1>
+            PROJECT:
+            <span>HAPPY BIRTHDAY</span>
+        </h1>
+
+        <p class="subtitle">UNA MISIÓN QUE NO ESTABA EN LOS PLANES</p>
+
+        <div class="mission-info">
+            <p>ESTADO: <span>PREPARADO</span></p>
+            <p>PILOTO: <span>ÁLVARO</span></p>
+            <p>COMPAÑERO: <span>HÉCTOR</span></p>
+            <p>OBJETIVO: <span>DESCUBRIR EL UNIVERSO</span></p>
+        </div>
+
+        <button id="startButton" type="button">INICIAR MISIÓN</button>
+
+        <p class="bottom-text">
+            UNA AVENTURA A TRAVÉS DEL ESPACIO Y EL TIEMPO
+        </p>
+
+    </main>
+
+
+    <!-- SISTEMA SOLAR -->
+
+    <main id="solarScreen" class="solar-screen hidden">
+
+        <header class="top-bar">
+
+            <div class="header-title">
+                <span class="signal"></span>
+                PROJECT: HAPPY BIRTHDAY
+            </div>
+
+            <div class="supernova-counter">
+                <span class="counter-label">TIEMPO HASTA LA SUPERNOVA</span>
+                <span id="supernovaTimer" class="counter-time">22:00</span>
+
+                <button id="restartCycle" class="restart-cycle hidden" type="button">
+                    REINICIAR CICLO
+                </button>
+            </div>
+
+            <div id="missionStatus" class="mission-status">
+                MISIÓN EN CURSO
+            </div>
+
+        </header>
+
+
+        <section class="solar-heading">
+            <p>SISTEMA SOLAR DESCONOCIDO</p>
+            <h2>MAPA DE EXPLORACIÓN</h2>
+            <p>Selecciona un mundo para comenzar a explorar.</p>
+        </section>
+
+
+        <!-- MAPA DEL SISTEMA SOLAR -->
+
+        <section class="solar-map">
+
+            <div class="sun" aria-label="Sol">
+                <div class="sun-core"></div>
+            </div>
+
+
+            <!-- LUMBRE -->
+
+            <div class="orbit orbit-1">
+                <button type="button" class="planet planet-1" data-planet="0"
+                    aria-label="Explorar Lumbre">
+                    <span class="planet-surface"></span>
+                    <span class="planet-name">LUMBRE</span>
+                </button>
+            </div>
+
+
+            <!-- HONDONADA FRÁGIL -->
+
+            <div class="orbit orbit-2">
+                <button type="button" class="planet planet-2" data-planet="1"
+                    aria-label="Explorar Hondonada Frágil">
+                    <span class="planet-surface"></span>
+
+                    <span class="brittle-moon-orbit">
+                        <span class="brittle-moon"></span>
+                    </span>
+
+                    <span class="planet-name">HONDONADA FRÁGIL</span>
+                </button>
+            </div>
+
+
+            <!-- ABISMO DEL GIGANTE -->
+
+            <div class="orbit orbit-3">
+                <button type="button" class="planet planet-3" data-planet="2"
+                    aria-label="Explorar Abismo del Gigante">
+                    <span class="planet-surface"></span>
+                    <span class="planet-name">ABISMO DEL GIGANTE</span>
+                </button>
+            </div>
+
+
+            <!-- GEMELOS -->
+
+            <div class="orbit twin-orbit">
+
+                <div class="twin-system">
+
+                    <div class="sand-stream"></div>
+
+                    <button type="button"
+                        class="planet planet-5 twin-planet twin-planet-ember"
+                        data-planet="4" aria-label="Explorar Gemelo Brasa">
+                        <span class="planet-surface"></span>
+                        <span class="planet-name">GEMELO BRASA</span>
+                    </button>
+
+                    <button type="button"
+                        class="planet planet-4 twin-planet twin-planet-ash"
+                        data-planet="3" aria-label="Explorar Gemelo Ceniza">
+                        <span class="planet-surface"></span>
+                        <span class="planet-name">GEMELO CENIZA</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- ESPINOSCURO -->
+
+            <div class="orbit orbit-4">
+                <button type="button" class="planet planet-6" data-planet="5"
+                    aria-label="Explorar Espinoscuro">
+                    <span class="planet-surface"></span>
+                    <span class="planet-name">ESPINOSCURO</span>
+                </button>
+            </div>
+
+
+            <!-- EL INTRUSO -->
+
+            <div id="interloper" class="interloper" role="button"
+                tabindex="0" aria-label="Investigar El Intruso">
+                <div class="interloper-tail"></div>
+                <div class="interloper-core"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESO DE EXPLORACIÓN -->
+
+        <section class="exploration-panel">
+
+            <p class="panel-label">REGISTRO DE EXPLORACIÓN</p>
+
+            <h3>
+                MUNDOS DESCUBIERTOS:
+                <span id="discoveryCount">0 / 6</span>
+            </h3>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+
+            <div id="signalAlert" class="signal-alert hidden">
+                <span class="signal-alert-dot"></span>
+                <div>
+                    <strong>SEÑAL DESCONOCIDA DETECTADA</strong>
+                    <p>Origen: más allá de los límites del sistema.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <footer class="solar-footer">
+            SIGUE EXPLORANDO. TODAVÍA QUEDAN SECRETOS POR DESCUBRIR.
+        </footer>
+
+
+        <!-- REPRODUCTOR MUSICAL DE LA NAVE -->
+
+        <section id="musicPlayer" class="music-player">
+
+            <div class="music-player-heading">
+                <span class="music-indicator"></span>
+                <span>SISTEMA DE AUDIO DE LA NAVE</span>
+            </div>
+
+            <div class="music-track-info">
+                <span class="music-track-label">REPRODUCIENDO AHORA</span>
+                <strong id="musicTrackName">Canción 2</strong>
+            </div>
+
+            <div class="music-controls">
+
+                <button id="previousTrack" type="button"
+                    aria-label="Canción anterior">|◀</button>
+
+                <button id="toggleMusic" type="button"
+                    aria-label="Reproducir o pausar">Ⅱ</button>
+
+                <button id="nextTrack" type="button"
+                    aria-label="Siguiente canción">▶|</button>
+
+            </div>
+
+            <div class="music-progress-container">
+                <span id="musicCurrentTime">0:00</span>
+                <input id="musicProgress" type="range"
+                    min="0" max="100" value="0" step="0.1"
+                    aria-label="Progreso de la canción">
+                <span id="musicDuration">0:00</span>
+            </div>
+
+            <div class="music-volume-container">
+                <span>VOLUMEN</span>
+                <input id="musicVolume" type="range"
+                    min="0" max="100" value="35"
+                    aria-label="Volumen de la música">
+            </div>
+
+            <p id="musicStatus" class="music-status">
+                SISTEMA DE AUDIO ACTIVO
+            </p>
+
+        </section>
+
+
+        <!-- MODAL DE PLANETAS -->
+
+        <div id="planetModal" class="modal hidden">
+
+            <div class="modal-content">
+
+                <button id="closeModal" class="close-modal" type="button"
+                    aria-label="Cerrar ventana">×</button>
+
+                <p class="modal-label">REGISTRO DE EXPLORACIÓN</p>
+                <p id="modalNumber" class="modal-number">PLANETA 001</p>
+
+                <h2 id="modalTitle">NOMBRE DEL PLANETA</h2>
+
+                <div class="modal-divider"></div>
+
+                <p id="modalDescription" class="modal-description">
+                    Descripción del planeta.
+                </p>
+
+                <div class="modal-observation">
+                    <span>OBSERVACIÓN DEL COMPAÑERO</span>
+                    <p id="modalMessage">Mensaje pendiente.</p>
+                </div>
+
+                <button id="markDiscovered" class="modal-button" type="button">
+                    REGISTRAR DESCUBRIMIENTO
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL DE BIENVENIDA -->
+
+    <div id="welcomeModal" class="modal hidden">
+
+        <div class="modal-content welcome-message">
+
+            <p class="modal-label">TRANSMISIÓN ENTRANTE</p>
+
+            <h2>¡BIENVENIDO A BORDO, ÁLVARO!</h2>
+
+            <div class="welcome-signal">
+                <span class="signal"></span>
+                CONEXIÓN ESTABLECIDA
+            </div>
+
+            <div class="modal-divider"></div>
+
+            <p class="modal-description">
+                Parece que tenemos una misión por delante.
+                Hay un sistema solar que explorar, varios
+                misterios que resolver y mucho universo
+                esperándonos.
+            </p>
+
+            <div class="modal-observation">
+                <span>MENSAJE DEL COMPAÑERO</span>
+                <p>
+                    No te preocupes, Álvaro.
+                    Esta vez no tendrás que explorar el universo solo.
+                </p>
+            </div>
+
+            <p class="welcome-footer">
+                PREPARANDO SISTEMAS DE NAVEGACIÓN...
+            </p>
+
+            <button id="continueMission" class="modal-button" type="button">
+                CONTINUAR MISIÓN
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SECUENCIA CINEMATOGRÁFICA FINAL -->
+
+    <section id="finalSequence" class="final-sequence hidden">
+
+        <div id="warpScene" class="warp-scene">
+
+            <div class="warp-stars"></div>
+            <div class="warp-tunnel"></div>
+
+            <div class="warp-message">
+                <span class="signal"></span>
+                SEÑAL DE ORIGEN DESCONOCIDO
+            </div>
+
+            <p class="warp-subtitle">
+                LA FUENTE DE LA TRANSMISIÓN ESTÁ MUY CERCA...
+            </p>
+
+        </div>
+
+
+        <!-- EL OJO DEL UNIVERSO -->
+
+        <div id="eyeScene" class="eye-scene hidden">
+
+            <div class="eye-stars"></div>
+
+            <div class="eye-heading">
+                <p>LOCALIZACIÓN DESCONOCIDA</p>
+                <h1>EL OJO DEL UNIVERSO</h1>
+                <span>UNA SEÑAL QUE HA VIAJADO A TRAVÉS DEL TIEMPO</span>
+            </div>
+
+            <button id="eyeInteract" class="eye-interact"
+                type="button" aria-label="Investigar el Ojo del Universo">
+
+                <span class="eye-outer-ring"></span>
+                <span class="eye-middle-ring"></span>
+                <span class="eye-inner-ring"></span>
+                <span class="eye-core"></span>
+                <span class="eye-energy"></span>
+
+            </button>
+
+            <div class="eye-instruction">
+                <span class="signal"></span>
+                SE HA DETECTADO UNA ANOMALÍA EN EL CENTRO
+                <p>ACÉRCATE PARA INVESTIGAR</p>
+            </div>
+
+
+            <!-- REVELACIÓN -->
+
+            <div id="eyeReveal" class="eye-reveal hidden">
+
+                <div class="eye-reveal-content">
+
+                    <p class="modal-label">REGISTRO DE DESCUBRIMIENTO</p>
+
+                    <h2>ASÍ QUE... ERA AQUÍ.</h2>
+
+                    <div class="modal-divider"></div>
+
+                    <p>Álvaro... creo que ya sé dónde estamos.</p>
+
+                    <p>
+                        Este lugar es el Ojo del Universo.
+                        El origen de una señal que ha viajado durante
+                        más tiempo del que somos capaces de imaginar.
+                    </p>
+
+                    <p>
+                        Los habitantes de Lumbre también llegaron hasta aquí.
+                        Dejaron atrás su hogar, siguieron las mismas pistas
+                        que nosotros y recorrieron un universo entero
+                        persiguiendo algo que apenas podían comprender.
+                    </p>
+
+                    <p>Y ahora estamos aquí nosotros.</p>
+
+                    <p>
+                        Después de tantos mundos, tantas vueltas,
+                        tantos peligros y tantas veces en las que pensé
+                        que nuestra nave no volvería a funcionar...
+                        hemos llegado al mismo lugar.
+                    </p>
+
+                    <p class="eye-emotional">
+                        Es curioso, ¿verdad?
+                        Un universo tan inmenso y, aun así,
+                        lo que hace que este viaje merezca la pena
+                        no es el lugar al que hemos llegado,
+                        sino haber podido recorrerlo contigo.
+                    </p>
+
+                    <p class="eye-signature">
+                        Me alegro de haber compartido esta aventura contigo, Álvaro.
+                        Feliz cumpleaños, compañero.
+                    </p>
+
+                    <button id="finishEye" class="modal-button" type="button">
+                        CONTINUAR
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEGRO ANTES DEL VÍDEO -->
+
+        <div id="blackoutScene" class="blackout-scene hidden">
+            <p>FIN DE LA TRANSMISIÓN</p>
+        </div>
+
+
+        <!-- VÍDEO FINAL -->
+
+        <div id="finalVideoScene" class="final-video-scene hidden">
+
+            <video id="finalVideo" controls playsinline preload="auto">
+                <source src="./videos/video-final.mp4" type="video/mp4">
+                Tu navegador no puede reproducir este vídeo.
+            </video>
+
+            <button id="playFinalVideo" class="play-final-video hidden"
+                type="button">
+                REPRODUCIR VÍDEO
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="./js/script.js"></script>
+
+</body>
+</html>
