@@ -679,6 +679,10 @@ if (startButton) {
 
     startButton.addEventListener("click", () => {
 
+        // Si el navegador bloqueó el autoplay al cargar,
+        // este primer clic del usuario activa la música.
+        startExplorationMusic();
+
         if (welcomeModal) {
             welcomeModal.classList.remove("hidden");
         }
@@ -1230,3 +1234,16 @@ if (playFinalVideo) {
     });
 
 }
+
+
+/* =====================================
+   MÚSICA DESDE LA CARGA DE LA PÁGINA
+===================================== */
+
+/*
+   Intentamos iniciar la canción de exploración nada más
+   cargar la web. Si el navegador bloquea el autoplay,
+   startButton volverá a intentarlo en el primer clic.
+*/
+
+startExplorationMusic();
