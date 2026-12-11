@@ -235,6 +235,8 @@ async function loadAndPlayTrack(track, fadeIn = true) {
 
     backgroundMusic.pause();
 
+    // Solicita autoplay también desde la API del elemento de audio.
+    backgroundMusic.autoplay = true;
     backgroundMusic.src = track.file;
     backgroundMusic.load();
 
